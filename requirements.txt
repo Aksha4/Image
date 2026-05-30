@@ -1,0 +1,34 @@
+# ============================================================
+# Image Generative AI - Python Dependencies
+# ============================================================
+
+# Core AI/ML Framework
+torch>=2.0.0                    # PyTorch deep learning framework
+torchvision>=0.15.0             # Image transforms and utilities
+diffusers>=0.21.0               # Hugging Face Diffusers (Stable Diffusion)
+transformers>=4.33.0            # CLIP text encoder, tokenizers
+accelerate>=0.23.0              # Model acceleration and optimization
+huggingface-hub>=0.17.0        # Download models from Hugging Face Hub
+safetensors>=0.3.3              # Safe model weight format
+
+# Backend Framework
+fastapi>=0.104.0                # Modern async web framework
+uvicorn[standard]>=0.23.2      # ASGI server for FastAPI
+python-multipart>=0.0.6        # Form data handling
+aiofiles>=23.2.1               # Async file I/O
+
+# Image Processing
+Pillow>=10.0.0                  # Image manipulation and saving
+numpy>=1.24.0                   # Numerical operations
+
+# Configuration & Environment
+python-dotenv>=1.0.0            # Load .env file
+pydantic>=2.4.0                 # Data validation and settings
+pydantic-settings>=2.0.3       # Settings management
+
+# CORS and HTTP
+httpx>=0.25.0                   # Async HTTP client
+
+# Utilities
+tqdm>=4.66.0                    # Progress bars
+loguru>=0.7.2                   # Better logging

@@ -1,0 +1,55 @@
+version: '3.8'
+
+# ============================================================
+# docker-compose.yml — Multi-service setup
+# Usage: docker-compose up --build
+# ============================================================
+
+services:
+
+  # ── Backend API (FastAPI + Stable Diffusion) ─────────────
+  api:
+    build: .
+    container_name: diffusion-api
+    ports:
+      - "8000:8000"        # Expose API on localhost:8000
+    volumes:
+      - ./outputs:/app/outputs    # Persist generated images
+      - hf-cache:/root/.cache/huggingface  # Cache model downloads
+    environment:
+      - DEVICE=cuda
+      - MODEL_ID=stabilityai/stable-diffusion-2-1
+      - OUTPUT_DIR=outputs
+      - ENABLE_ATTENTION_SLICING=true
+    env_file:
+      - .env               # Load secrets from .env file
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]   # Request 1 GPU
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
+  # ── Frontend Static Server ────────────────────────────────
+  frontend:
+    image: nginx:alpine
+    container_name: diffusion-frontend
+    ports:
+      - "3000:80"          # Serve UI on localhost:3000
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    depends_on:
+      - api
+    restart: unless-stopped
+
+# ── Named Volumes ─────────────────────────────────────────────
+volumes:
+  hf-cache:              # Hugging Face model cache (persists across rebuilds)

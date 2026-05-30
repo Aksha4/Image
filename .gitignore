@@ -1,0 +1,58 @@
+# ============================================================
+# .gitignore — Files to exclude from version control
+# ============================================================
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual Environment
+venv/
+env/
+.venv/
+ENV/
+
+# Environment Variables (NEVER commit secrets!)
+.env
+
+# Generated Images (can be large)
+outputs/
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Model Cache (Hugging Face downloads, can be 5GB+)
+.cache/
+models/
+*.safetensors
+*.bin
+*.ckpt
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+error_log.txt
+
+# Docker
+.dockerignore
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage
